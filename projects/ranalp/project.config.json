@@ -1,0 +1,45 @@
+{
+  "project_name": "Ranalp",
+  "project_slug": "ranalp",
+  "description": "Configuration for Ranalp",
+  "language": "en",
+  "enabled": true,
+  "github": {
+    "owner": "Masri-Programmer",
+    "repo": "ranalp"
+  },
+  "agent": {
+    "name": "Masri-Agent",
+    "email": "masri_mohamad@protonmail.com",
+    "persona_file": "persona.md"
+  },
+  "git": {
+    "repositories": [
+      "c:/Users/super/Desktop/ranalp"
+    ],
+    "commit_format": "ticket-conventional",
+    "branch_format": "feature/#{ticket_id}-{title_kebab}",
+    "ticket_language": "en"
+  },
+  "team": {
+    "default_reviewer": "Masri-Programmer",
+    "members": [
+      {
+        "name": "Masri-Programmer",
+        "github_username": "Masri-Programmer",
+        "role": "lead"
+      }
+    ]
+  },
+  "labels": {
+    "doing": "In Progress",
+    "testing": "QA Review",
+    "todo": "Backlog",
+    "done": "Done"
+  },
+  "paths": {
+    "plans_dir": "docs/plans/",
+    "logs_dir": "logs/",
+    "scan_directories": []
+  }
+}
