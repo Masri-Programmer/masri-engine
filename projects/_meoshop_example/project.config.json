@@ -1,0 +1,60 @@
+{
+  "project_name": "MEO-Shop",
+  "project_slug": "meoshop",
+  "description": "MEO-Shop e-commerce platform with Forgeron framework. This is the original Masri agent configuration migrated to the generic engine format.",
+  "language": "en",
+  "enabled": true,
+
+  "gitlab": {
+    "url": "https://git.meo-media.de",
+    "private_token_env": "MEOSHOP_GITLAB_TOKEN",
+    "project_id": 5,
+    "additional_projects": {
+      "forgeron": 29
+    }
+  },
+
+  "agent": {
+    "name": "Masri",
+    "email": "masri@aureon.de",
+    "persona_file": "persona.md"
+  },
+
+  "git": {
+    "repositories": [
+      "/var/www/html/meoshop",
+      "/var/www/html/meoshop/vendor/forgeron",
+      "/var/www/html/meoshop/vendor/meo"
+    ],
+    "commit_format": "ticket-conventional",
+    "branch_format": "feature/#{ticket_id}-{title_kebab}",
+    "ticket_language": "en"
+  },
+
+  "team": {
+    "default_reviewer": "Max",
+    "members": [
+      { "name": "Ben", "gitlab_username": "ben", "role": "lead" },
+      { "name": "Marco", "gitlab_username": "marco", "role": "developer" },
+      { "name": "Mohamad", "gitlab_username": "mohamad", "role": "developer" },
+      { "name": "Auke", "gitlab_username": "auke", "role": "developer" },
+      { "name": "Dodji", "gitlab_username": "dodji", "role": "developer" },
+      { "name": "Max", "gitlab_username": "max", "role": "reviewer" }
+    ]
+  },
+
+  "labels": {
+    "doing": "Doing",
+    "testing": "Testing",
+    "todo": "To Do",
+    "done": "Done"
+  },
+
+  "paths": {
+    "plans_dir": "docs/plans/",
+    "logs_dir": "logs/",
+    "scan_directories": [
+      "/var/www/html/meoshop/vendor/forgeron/"
+    ]
+  }
+}

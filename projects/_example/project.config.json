@@ -1,0 +1,54 @@
+{
+  "project_name": "Example Project",
+  "project_slug": "example-project",
+  "description": "A minimal example project configuration showing all available options.",
+  "language": "en",
+  "enabled": true,
+
+  "gitlab": {
+    "project_id": 1,
+    "additional_projects": {}
+  },
+
+  "agent": {
+    "name": "Atlas",
+    "email": "atlas@example.com",
+    "persona_file": "persona.md"
+  },
+
+  "git": {
+    "repositories": ["/path/to/your/project"],
+    "commit_format": "ticket-conventional",
+    "branch_format": "feature/#{ticket_id}-{title_kebab}",
+    "ticket_language": "en"
+  },
+
+  "team": {
+    "default_reviewer": "jane",
+    "members": [
+      {
+        "name": "Jane Doe",
+        "gitlab_username": "jane",
+        "role": "lead"
+      },
+      {
+        "name": "Bob Smith",
+        "gitlab_username": "bob",
+        "role": "developer"
+      }
+    ]
+  },
+
+  "labels": {
+    "doing": "In Progress",
+    "testing": "QA Review",
+    "todo": "Backlog",
+    "done": "Done"
+  },
+
+  "paths": {
+    "plans_dir": "docs/plans/",
+    "logs_dir": "logs/",
+    "scan_directories": []
+  }
+}

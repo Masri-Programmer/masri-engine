@@ -1,0 +1,31 @@
+# === Credentials ===
+.env
+*.env.local
+
+# === Legacy config files ===
+skills/gitlab_integration/config.json
+projects/*/skills/gitlab_integration/config.json
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+venv/
+.venv/
+
+# === Logs ===
+logs/
+*.log
+
+# === IDE ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

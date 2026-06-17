@@ -1,0 +1,29 @@
+{
+  "_comment": "Default values applied when a project.config.json omits optional fields.",
+  "language": "en",
+  "enabled": true,
+  "agent": {
+    "persona_file": "persona.md"
+  },
+  "git": {
+    "commit_format": "conventional",
+    "branch_format": "feature/#{ticket_id}-{title_kebab}",
+    "ticket_language": "en",
+    "repositories": []
+  },
+  "team": {
+    "default_reviewer": null,
+    "members": []
+  },
+  "labels": {
+    "doing": "Doing",
+    "testing": "Testing",
+    "todo": "To Do",
+    "done": "Done"
+  },
+  "paths": {
+    "plans_dir": "docs/plans/",
+    "logs_dir": "logs/",
+    "scan_directories": []
+  }
+}

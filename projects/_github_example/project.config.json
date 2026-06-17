@@ -1,0 +1,65 @@
+{
+  "project_name": "GitHub Example Project",
+  "project_slug": "github-example-project",
+  "description": "An example project configuration showing GitHub integration and AI client config options.",
+  "language": "en",
+  "enabled": true,
+
+  "github": {
+    "owner": "my-github-org",
+    "repo": "my-github-repo",
+    "additional_projects": {
+      "framework": "my-github-org/shared-framework"
+    }
+  },
+
+  "ai": {
+    "provider": "ollama",
+    "model": "llama3.1:8b",
+    "url": "http://localhost:11434",
+    "temperature": 0.7,
+    "max_tokens": 2048
+  },
+
+  "agent": {
+    "name": "Atlas-GH",
+    "email": "atlas-gh@example.com",
+    "persona_file": "persona.md"
+  },
+
+  "git": {
+    "repositories": ["/path/to/your/github/project"],
+    "commit_format": "ticket-conventional",
+    "branch_format": "feature/#{ticket_id}-{title_kebab}",
+    "ticket_language": "en"
+  },
+
+  "team": {
+    "default_reviewer": "jane-gh",
+    "members": [
+      {
+        "name": "Jane Doe",
+        "github_username": "jane-gh",
+        "role": "lead"
+      },
+      {
+        "name": "Bob Smith",
+        "github_username": "bob-gh",
+        "role": "developer"
+      }
+    ]
+  },
+
+  "labels": {
+    "doing": "in-progress",
+    "testing": "review",
+    "todo": "todo",
+    "done": "done"
+  },
+
+  "paths": {
+    "plans_dir": "docs/plans/",
+    "logs_dir": "logs/",
+    "scan_directories": []
+  }
+}

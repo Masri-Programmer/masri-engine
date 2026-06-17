@@ -1,0 +1,44 @@
+[Unit]
+Description=Masri Engine — AI Agent Background Worker
+Documentation=https://github.com/your-org/masri-engine
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/masri-engine
+
+# Load environment from .env file
+EnvironmentFile=/opt/masri-engine/.env
+
+# Additional environment overrides
+Environment=PYTHONUNBUFFERED=1
+
+# Start the worker
+ExecStart=/usr/bin/python3 -m workers.worker
+
+# Graceful shutdown
+ExecStop=/bin/kill -s TERM $MAINPID
+TimeoutStopSec=30
+
+# Restart on failure
+Restart=on-failure
+RestartSec=10
+StartLimitBurst=5
+StartLimitIntervalSec=300
+
+# Logging (goes to journald by default)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=masri-engine
+
+# Security hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/masri-engine/logs /opt/masri-engine/projects
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

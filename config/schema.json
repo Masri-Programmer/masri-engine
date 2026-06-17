@@ -1,0 +1,253 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Masri Engine Project Configuration",
+  "description": "Schema for project.config.json — defines a single project the engine manages.",
+  "type": "object",
+  "required": ["project_name", "project_slug"],
+  "properties": {
+    "project_name": {
+      "type": "string",
+      "description": "Human-readable project name (e.g. 'My Web App')"
+    },
+    "project_slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "URL-safe identifier used for directories and log files"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the project"
+    },
+    "language": {
+      "type": "string",
+      "default": "en",
+      "description": "Default communication language (ISO 639-1 code)"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Set to false to disable this project without removing its config"
+    },
+    "github": {
+      "type": "object",
+      "required": ["owner", "repo"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "default": "https://api.github.com",
+          "description": "Base URL for GitHub API (e.g. https://api.github.com or Enterprise URL)"
+        },
+        "private_token_env": {
+          "type": "string",
+          "description": "Name of the environment variable holding the GitHub token. Falls back to GITHUB_TOKEN if not set."
+        },
+        "owner": {
+          "type": "string",
+          "description": "Owner of the GitHub repository (user or organization)"
+        },
+        "repo": {
+          "type": "string",
+          "description": "Repository name"
+        },
+        "additional_projects": {
+          "type": "object",
+          "description": "Named map of additional related GitHub repositories (e.g. {'framework': 'owner/repo'})",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "gitlab": {
+      "type": "object",
+      "required": ["project_id"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Override the global GITLAB_URL for this project"
+        },
+        "private_token_env": {
+          "type": "string",
+          "description": "Name of the environment variable holding the GitLab token for this project. Falls back to GITLAB_PRIVATE_TOKEN if not set."
+        },
+        "project_id": {
+          "type": "integer",
+          "description": "Primary GitLab project ID"
+        },
+        "additional_projects": {
+          "type": "object",
+          "description": "Named map of additional related GitLab projects (e.g. {'framework': 29})",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Agent display name (overrides AGENT_NAME env var)"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Agent email for git commits (overrides AGENT_EMAIL env var)"
+        },
+        "persona_file": {
+          "type": "string",
+          "default": "persona.md",
+          "description": "Path to persona definition file, relative to project directory"
+        }
+      },
+      "additionalProperties": false
+    },
+    "git": {
+      "type": "object",
+      "properties": {
+        "repositories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Absolute paths to git repositories managed by this project config"
+        },
+        "commit_format": {
+          "type": "string",
+          "enum": ["conventional", "ticket-conventional"],
+          "default": "conventional",
+          "description": "'conventional' = type(scope): subject. 'ticket-conventional' = (#ID) type(scope): subject"
+        },
+        "branch_format": {
+          "type": "string",
+          "default": "feature/#{ticket_id}-{title_kebab}",
+          "description": "Branch naming template. Placeholders: {ticket_id}, {title_kebab}, {type}"
+        },
+        "ticket_language": {
+          "type": "string",
+          "default": "en",
+          "description": "Language for ticket titles/descriptions (ISO 639-1)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "team": {
+      "type": "object",
+      "properties": {
+        "default_reviewer": {
+          "type": "string",
+          "description": "Default code reviewer username (GitLab or GitHub)"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Display name"
+              },
+              "gitlab_username": {
+                "type": "string",
+                "description": "GitLab username"
+              },
+              "github_username": {
+                "type": "string",
+                "description": "GitHub username"
+              },
+              "username": {
+                "type": "string",
+                "description": "Generic fallback username"
+              },
+              "role": {
+                "type": "string",
+                "description": "Team role (e.g. 'lead', 'developer', 'qa')"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "labels": {
+      "type": "object",
+      "description": "Maps logical label names to the actual GitLab label strings used by this project",
+      "properties": {
+        "doing": { "type": "string", "default": "Doing" },
+        "testing": { "type": "string", "default": "Testing" },
+        "todo": { "type": "string", "default": "To Do" },
+        "done": { "type": "string", "default": "Done" }
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "paths": {
+      "type": "object",
+      "description": "Override default path conventions for this project",
+      "properties": {
+        "plans_dir": {
+          "type": "string",
+          "default": "docs/plans/",
+          "description": "Directory for implementation plans (relative to project working dir)"
+        },
+        "logs_dir": {
+          "type": "string",
+          "default": "logs/",
+          "description": "Directory for chat logs (relative to project config dir)"
+        },
+        "scan_directories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Directories to scan during onboarding for structural awareness"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ai": {
+      "type": "object",
+      "required": ["provider"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["ollama", "openai", "gemini", "anthropic"],
+          "description": "AI provider name"
+        },
+        "model": {
+          "type": "string",
+          "description": "Model identifier (e.g. 'llama3', 'gpt-4o', 'gemini-1.5-pro', 'claude-3-5-sonnet')"
+        },
+        "url": {
+          "type": "string",
+          "description": "Base URL for the AI API endpoint"
+        },
+        "api_key_env": {
+          "type": "string",
+          "description": "Environment variable name containing the API key"
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.7
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2048
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "anyOf": [
+    { "required": ["gitlab"] },
+    { "required": ["github"] }
+  ],
+  "additionalProperties": false
+}
