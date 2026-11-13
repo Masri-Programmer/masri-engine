@@ -263,7 +263,7 @@ python3 test_llm.py
 masri-engine/
 ├── .env.example              # Environment template
 ├── .gitignore                # Git ignore rules
-├── LICENSE                   # MS-NC-1.0 Non-Commercial License
+├── LICENSE                   # MS-NC-1.1 Non-Commercial License
 ├── README.md                 # This file
 ├── test_llm.py               # AI/LLM connectivity test script
 │
@@ -501,7 +501,7 @@ See `projects/_meoshop_example/` for a complete migration example.
 
 ## License
 
-This project is licensed under the **Masri Systems Non-Commercial Source-Available License (MS-NC-1.0)** — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **Masri Systems Non-Commercial Source-Available License (MS-NC-1.1)** — see the [LICENSE](LICENSE) file for details.
 
 - Permits personal, private, academic, and non-profit educational use
 - Prohibits use in any business, agency, or commercial environment without a separate commercial license (`hallo@masrisystems.com`)
