@@ -2,7 +2,7 @@
 
 **A generic, configuration-driven AI agent engine for managing software projects.**
 
-Masri Engine is an open-source framework that transforms AI agent configurations into a modular, multi-project background worker system. Define your project's identity, rules, knowledge, and workflows in a simple configuration directory, and the engine handles the rest — from GitLab integration to autonomous task processing.
+Masri Engine is a source-available (non-commercial) framework that transforms AI agent configurations into a modular, multi-project background worker system. Define your project's identity, rules, knowledge, and workflows in a simple configuration directory, and the engine handles the rest — from GitLab integration to autonomous task processing.
 
 ---
 
@@ -263,7 +263,7 @@ python3 test_llm.py
 masri-engine/
 ├── .env.example              # Environment template
 ├── .gitignore                # Git ignore rules
-├── LICENSE                   # MIT License
+├── LICENSE                   # MS-NC-1.0 Non-Commercial License
 ├── README.md                 # This file
 ├── test_llm.py               # AI/LLM connectivity test script
 │
@@ -501,11 +501,7 @@ See `projects/_meoshop_example/` for a complete migration example.
 
 ## License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **Masri Systems Non-Commercial Source-Available License (MS-NC-1.0)** — see the [LICENSE](LICENSE) file for details.
 
-The MIT License is recommended for open-source distribution because it:
-
-- Allows commercial and private use
-- Permits modification and redistribution
-- Has minimal restrictions (only requires license notice)
-- Is widely understood and accepted in the software industry
+- Permits personal, private, academic, and non-profit educational use
+- Prohibits use in any business, agency, or commercial environment without a separate commercial license (`hallo@masrisystems.com`)
